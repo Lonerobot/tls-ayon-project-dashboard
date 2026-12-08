@@ -3,6 +3,8 @@ from typing import List
 from ayon_server.enum import EnumItem, EnumRegistry
 from ayon_server.settings import BaseSettingsModel, SettingsField
 
+from .software import applications_enum
+
 
 async def users_enum() -> list[EnumItem]:
     """Studio user list for the Key Personnel dropdown (no project scoping)."""
@@ -123,6 +125,13 @@ class ProjectDashboardSettings(BaseSettingsModel):
             {"name": "Colorspace", "content": "sRGB"},
         ],
         title="Project Summary",
+    )
+    project_software: List[str] = SettingsField(
+        default_factory=list,
+        title="Project Software",
+        description="Select the application versions used by this project.",
+        widget="sortable_multiselect",
+        enum_resolver=applications_enum,
     )
     key_personnel: List[PersonItem] = SettingsField(
         default_factory=lambda: [

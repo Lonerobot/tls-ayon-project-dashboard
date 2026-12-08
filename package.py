@@ -5,7 +5,7 @@ name = "project-dashboard"
 title = "Project Dashboard"
 
 # Required: Valid semantic version (https://semver.org/)
-version = "0.1.27"
+version = "0.1.30"
 
 # No client code directory
 client_dir = None

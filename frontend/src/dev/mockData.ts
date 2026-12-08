@@ -35,6 +35,11 @@ export const mockDashboardData: DashboardData = {
     { name: "End Date", content: "2026-10-01" },
     { name: "Client", content: "Kwok Industries" },
   ],
+  project_software: ["maya/2025", "blender/4-2"],
+  resolved_software: [
+    { name: "maya/2025", label: "Maya 2025", icon_url: null, host_name: "maya" },
+    { name: "blender/4-2", label: "Blender 4.2", icon_url: null, host_name: "blender" },
+  ],
   key_personnel: [
     { username: "jane.doe", role: "VFX Supervisor", enabled: true },
     { username: "john.smith", role: "Producer", enabled: true },

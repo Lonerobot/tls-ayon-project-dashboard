@@ -13,6 +13,8 @@ from ayon_server.api.dependencies import CurrentUser
 from ayon_server.exceptions import ForbiddenException, NotFoundException
 from ayon_server.files import Storages
 
+from ..settings.software import resolve_project_software
+
 log = logging.getLogger(__name__)
 
 # ── File storage constants ────────────────────────────────────────────────────
@@ -102,8 +104,18 @@ def create_router(addon: Any) -> APIRouter:
         user: CurrentUser,
     ) -> Dict[str, Any]:
         """Return resolved project dashboard settings."""
-        settings = await addon.get_project_settings(project_name)
+        preferences = user.data.get("frontendPreferences") or {}
+        variant = (
+            "staging"
+            if preferences.get("stagingMode")
+            and not getattr(user.attrib, "developerMode", False)
+            else "production"
+        )
+        settings = await addon.get_project_settings(project_name, variant=variant)
         data: Dict[str, Any] = settings.dict()
+        data["resolved_software"] = await resolve_project_software(
+            project_name, data["project_software"], variant=variant
+        )
 
         storage = await Storages.project(project_name)
         manifest = await _load_manifest(storage, project_name)

@@ -4,6 +4,7 @@ import { useDashboardData } from "../hooks/useDashboardData"
 import DashboardHeader from "../components/DashboardHeader"
 import ContentBlocks from "../components/ProjectDescription"
 import ProjectSummaryInfo from "../components/ProjectSummaryInfo"
+import ProjectSoftware from "../components/ProjectSoftware"
 import KeyPersonnel from "../components/KeyPersonnel"
 import LinkGrid from "../components/LinkGrid"
 import ProjectRefs from "../components/ProjectRefs"
@@ -14,6 +15,12 @@ export interface DashboardPanelProps {
 
 const PanelWrapper = styled.div`
   display: flex;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  box-sizing: border-box;
   flex-direction: column;
   gap: var(--padding-m);
   padding: var(--padding-m);
@@ -33,6 +40,14 @@ const MainColumn = styled.div`
   flex-direction: column;
   gap: var(--padding-m);
   flex: 1;
+  min-width: 0;
+`
+
+const SideColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-m);
+  flex: 0 0 200px;
   min-width: 0;
 `
 
@@ -94,7 +109,12 @@ const DashboardPanel = ({ projectName }: DashboardPanelProps) => {
         <MainColumn>
           {hasBlocks && <ContentBlocks blocks={data.content_blocks} />}
         </MainColumn>
-        {hasSummary && <ProjectSummaryInfo summary={data.summary} />}
+        {(hasSummary || data.resolved_software?.length > 0) && (
+          <SideColumn>
+            {hasSummary && <ProjectSummaryInfo summary={data.summary} />}
+            <ProjectSoftware software={data.resolved_software ?? []} />
+          </SideColumn>
+        )}
       </BodyRow>
 
       <KeyPersonnel personnel={data.key_personnel} />

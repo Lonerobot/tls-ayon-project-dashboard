@@ -33,6 +33,13 @@ export interface PersonItem {
   enabled: boolean
 }
 
+export interface ProjectSoftwareItem {
+  name: string
+  label: string
+  icon_url: string | null
+  host_name: string | null
+}
+
 export interface DashboardData {
   enabled: boolean
   refs_enabled: boolean
@@ -40,6 +47,8 @@ export interface DashboardData {
   header: HeaderSettings
   content_blocks: ContentBlock[]
   summary: SummaryItem[]
+  project_software: string[]
+  resolved_software: ProjectSoftwareItem[]
   key_personnel: PersonItem[]
   links: LinkItem[]
 }

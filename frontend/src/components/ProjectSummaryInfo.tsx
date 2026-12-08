@@ -8,15 +8,12 @@ interface ProjectSummaryInfoProps {
 }
 
 const Callout = styled.aside`
-  flex: 0 0 200px;
-  width: 200px;
   background-color: var(--md-sys-color-surface-container-low);
   border-radius: var(--border-radius);
   padding: var(--padding-m);
   display: flex;
   flex-direction: column;
   gap: var(--padding-s);
-  align-self: flex-start;
 `
 
 const CalloutTitle = styled.h3`

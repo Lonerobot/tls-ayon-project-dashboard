@@ -21,6 +21,9 @@ A server + frontend addon for [AYON](https://ynput.io) that adds a per-project "
 
 ## Features
 
+The dashboard is centered with a maximum width of 1600px and shrinks to fit
+smaller windows, regardless of project content.
+
 ### Header & banner
 
 ![1793706525948](image/README/1793706525948.jpg)
@@ -52,6 +55,31 @@ A server + frontend addon for [AYON](https://ynput.io) that adds a per-project "
 
 - A simple label/value list (e.g. Resolution, Frame Rate, Start Date,
   Colorspace) rendered as a compact info table.
+
+### Project software
+
+Give a clear indication of the software your project is using.
+
+![Project Software list](image.png)
+
+- Select application versions under **Project Software** in the dashboard's
+  studio or project settings. The choices come from the Applications addon's
+  application definitions, including additional applications.
+- The selected versions appear alphabetically beneath Project Info. Icons use
+  bundled logos first, followed by AYON-hosted application icons and finally a
+  generic icon. Externally hosted icons are not requested. The section is
+  hidden when no software is selected.
+- Bundled logos live in `frontend/src/assets/software` as 64×64 PNGs, displayed
+  at 16×16. Add a PNG named for the AYON application group; known group
+  aliases and host fallbacks are defined in `frontend/src/components/softwareIcons.ts`.
+  Group matches take precedence over host matches.
+- This is a manually curated list and does not change application filters.
+  It requires an Applications addon version exposing
+  `get_applications_settings_enum` and `get_application_items`. If a selected
+  application is later removed, its saved identifier remains visible.
+- Dashboard settings and software choices follow the user's AYON production
+  or staging mode. Refresh AYON after switching modes. Developer mode continues
+  to use production settings.
 
 ### Key personnel
 
