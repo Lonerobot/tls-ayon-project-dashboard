@@ -60,7 +60,7 @@ smaller windows, regardless of project content.
 
 Give a clear indication of the software your project is using.
 
-![Project Software list](image.png)
+![Project Software list](image/README/sl.png)
 
 - Select application versions under **Project Software** in the dashboard's
   studio or project settings. The choices come from the Applications addon's
